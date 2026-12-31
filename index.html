@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d18" />
+  <meta name="description" content="LinkForge — a simple, fast URL shortener and link workspace." />
+  <title>LinkForge — Make every link count</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">↗</span><span>Link<span>Forge</span></span></a>
+    <nav><a href="#workspace" class="nav-active">Workspace</a><a href="#recent">Recent links</a></nav>
+    <span class="local-badge"><i></i> Your private workspace</span>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span>✦</span> YOUR LINKS, REIMAGINED</div>
+      <h1>Make every link<br><em>count.</em></h1>
+      <p class="hero-copy">Turn long, messy URLs into short links that are easy to share, remember, and manage.</p>
+    </section>
+    <section class="workspace panel" id="workspace">
+      <div class="section-heading"><div><span class="step">01 / CREATE</span><h2>Forge a new link</h2></div><span class="sparkle">✳</span></div>
+      <form id="shorten-form">
+        <label for="long-url">Destination URL</label>
+        <div class="url-input-wrap"><span class="input-icon">↗</span><input id="long-url" type="url" placeholder="https://example.com/your/very/long/link" required autocomplete="url"><button id="shorten-btn" type="submit"><span>Shorten link</span><b>↗</b></button></div>
+        <div class="form-bottom"><span>Works with any valid http or https URL</span><span id="form-status" role="status"></span></div>
+      </form>
+      <div id="result" class="result hidden">
+        <div><span class="result-label">YOUR SHORT LINK</span><a id="short-url" href="#" target="_blank" rel="noopener noreferrer"></a></div>
+        <button id="copy-result" class="copy-btn" type="button">Copy link <span>▣</span></button>
+      </div>
+    </section>
+    <section class="stats">
+      <div class="stat-card"><span class="stat-icon">↗</span><div><strong id="total-links">0</strong><small>Links created</small></div></div>
+      <div class="stat-card"><span class="stat-icon">◷</span><div><strong id="today-links">0</strong><small>Created today</small></div></div>
+      <div class="stat-card"><span class="stat-icon">⌁</span><div><strong id="domains-count">0</strong><small>Unique domains</small></div></div>
+    </section>
+    <section class="recent" id="recent">
+      <div class="section-heading recent-heading"><div><span class="step">02 / LIBRARY</span><h2>Your recent links</h2></div><button id="clear-links" class="text-btn" type="button">Clear history</button></div>
+      <div class="toolbar"><div class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Search links or domains…"></div><span id="link-count" class="muted">0 links</span></div>
+      <div id="links-list" class="links-list"></div>
+      <div id="empty-state" class="empty-state"><div class="empty-icon">↗</div><h3>Your link library is empty</h3><p>Shorten your first URL and it will show up here.</p></div>
+    </section>
+    <footer><span class="brand mini"><span class="brand-mark">↗</span>Link<span>Forge</span></span><span>Built to keep sharing simple.</span><a href="https://github.com/naitiksinghnegi/LinkForge" target="_blank" rel="noreferrer">View source ↗</a></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
